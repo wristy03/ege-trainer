@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Английский ЕГЭ · задания 30–36</title>
+<meta name="theme-color" content="#7C4DFF">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F3F0FF;--card:#fff;--ink:#1B1535;--mute:#6B6588;--line:#E7E1FF;
+  --violet:#7C4DFF;--violet-d:#5B2FE0;--pink:#FF4FA3;--yellow:#FFD43B;--yellow-d:#E9B800;
+  --green:#18B866;--green-d:#0E8C4C;--green-bg:#DDF8E8;--red:#FF4D5E;--red-d:#D62B3D;--red-bg:#FFE4E7;
+  --blue:#2E8BFF;--orange:#FF8A3D;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:500 16px/1.55 Manrope,system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+h1,h2,h3,.uf{font-family:Unbounded,Manrope,system-ui,sans-serif;letter-spacing:-.01em;margin:0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.wrap{max-width:720px;margin:0 auto;padding:16px 16px 120px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:15px 22px;border-radius:18px;
+  background:var(--violet);color:#fff;font:700 15px Unbounded,Manrope,system-ui,sans-serif;box-shadow:0 5px 0 var(--violet-d);
+  transition:transform .08s,box-shadow .08s;user-select:none}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--violet-d)}
+.btn.yellow{background:var(--yellow);color:var(--ink);box-shadow:0 5px 0 var(--yellow-d)}
+.btn.yellow:active{box-shadow:0 1px 0 var(--yellow-d)}
+.btn.green{background:var(--green);box-shadow:0 5px 0 var(--green-d)}
+.btn.red{background:var(--red);box-shadow:0 5px 0 var(--red-d)}
+.btn.ghost{background:#fff;color:var(--violet);box-shadow:0 5px 0 var(--line);border:2px solid var(--line)}
+.btn.wide{width:100%}
+.btn[disabled]{background:#D9D4EC;color:#fff;box-shadow:0 5px 0 #C3BCDD;cursor:not-allowed}
+
+/* hero */
+.hero{position:relative;border-radius:32px;padding:26px 22px 24px;color:#fff;overflow:hidden;
+  background:radial-gradient(120% 140% at 100% 0%,#FF6FB5 0%,rgba(255,111,181,0) 55%),linear-gradient(135deg,#6A3BFF,#9B5CFF 60%,#B66BFF)}
+.hero h1{font-size:clamp(26px,7vw,40px);line-height:1.05;font-weight:800;margin-top:14px;max-width:12ch}
+.hero>*{position:relative;z-index:1}.hero .blob,.hero .num{position:absolute}
+.hero p{margin:12px 0 18px;max-width:34ch;opacity:.92;font-weight:600}
+.sticker{display:inline-block;font:800 12px Unbounded,Manrope,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;
+  padding:7px 12px;border-radius:12px;background:var(--yellow);color:var(--ink);transform:rotate(-3deg);box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.sticker.pink{background:var(--pink);color:#fff}
+.sticker.green{background:var(--green);color:#fff}
+.sticker.blue{background:var(--blue);color:#fff}
+.hero .blob{position:absolute;z-index:0;right:-26px;bottom:-30px;font-size:130px;line-height:1;transform:rotate(12deg);opacity:.95;pointer-events:none}
+.hero .num{position:absolute;right:20px;top:18px;font:800 15px Unbounded,Manrope,system-ui,sans-serif;background:rgba(255,255,255,.18);padding:8px 12px;border-radius:14px;backdrop-filter:blur(4px)}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.stat{background:#fff;border-radius:20px;padding:12px 14px;box-shadow:0 4px 0 var(--line)}
+.stat b{display:block;font:800 22px Unbounded,Manrope,system-ui,sans-serif}
+.stat span{font-size:12.5px;color:var(--mute);font-weight:700}
+
+.how{background:#fff;border-radius:26px;padding:18px;margin:14px 0;box-shadow:0 4px 0 var(--line)}
+.how h3{font-size:16px;margin-bottom:12px}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chip{padding:7px 11px;border-radius:12px;font-weight:800;font-size:13px}
+.chip.l{background:#EEE8FF;color:var(--violet-d)}.chip.q{background:#FFF3C4;color:#7A5A00}.chip.t{background:#FFE0EF;color:#B5126A}
+.arrow{color:var(--mute);font-weight:800}
+
+.sec-title{display:flex;align-items:center;gap:10px;margin:28px 4px 8px}
+.sec-title h2{font-size:20px}
+
+/* roadmap */
+.road{position:relative;padding:8px 0}
+.node{display:flex;align-items:center;gap:16px;margin:10px 0;padding:12px 14px;background:#fff;border-radius:24px;box-shadow:0 5px 0 var(--line);
+  width:88%;text-align:left;transition:transform .1s}
+.node:nth-child(even){margin-left:12%}
+.node:active{transform:translateY(3px);box-shadow:0 2px 0 var(--line)}
+.ring{flex:none;width:68px;height:68px;border-radius:50%;display:grid;place-items:center;position:relative}
+.ring i{font-style:normal;width:54px;height:54px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:28px}
+.node .tx{flex:1;min-width:0}
+.node .tx small{display:block;font:700 11px Unbounded,Manrope,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+.node .tx b{display:block;font:700 15.5px/1.25 Unbounded,Manrope,system-ui,sans-serif;margin:3px 0}
+.node .tx em{font-style:normal;color:var(--mute);font-size:13px;font-weight:700}
+.node .done-badge{flex:none;font-size:22px}
+
+.extra{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.tile{border-radius:24px;padding:16px;text-align:left;color:#fff;min-height:128px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 5px 0 rgba(0,0,0,.12)}
+.tile b{font:700 15px/1.2 Unbounded,Manrope,system-ui,sans-serif}.tile span{font-size:13px;opacity:.9;font-weight:700}
+.tile .e{font-size:30px}
+.tile.err{background:linear-gradient(135deg,#FF5E7A,#FF8A3D)}
+.tile.exam{background:linear-gradient(135deg,#1EB980,#2E8BFF)}
+.foot{margin:30px 4px 0;color:var(--mute);font-size:13px;font-weight:600}
+.foot button{color:var(--violet);font-weight:800;text-decoration:underline}
+
+/* lesson */
+.topbar{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0 10px;display:flex;align-items:center;gap:12px}
+.x{width:42px;height:42px;border-radius:14px;background:#fff;box-shadow:0 3px 0 var(--line);font-size:20px;font-weight:800;color:var(--mute)}
+.bar{flex:1;display:flex;gap:4px}
+.bar span{flex:1;height:10px;border-radius:6px;background:#DED7FA}
+.bar span.on{background:var(--violet)}
+.bar span.cur{background:linear-gradient(90deg,var(--yellow),var(--orange))}
+.xp{font:800 13px Unbounded,Manrope,system-ui,sans-serif;background:#fff;padding:9px 11px;border-radius:14px;box-shadow:0 3px 0 var(--line);white-space:nowrap}
+
+.card{background:#fff;border-radius:28px;padding:22px 18px;box-shadow:0 6px 0 var(--line);margin-top:8px;animation:pop .25s ease}
+@keyframes pop{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
+.card h2{font-size:22px;line-height:1.15;margin:14px 0 12px}
+.kicker{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.kicker .mod{font:700 12px Unbounded,Manrope,system-ui,sans-serif;color:var(--mute)}
+
+.theory p{margin:10px 0}
+.rule{background:#F5F1FF;border-radius:18px;padding:14px 14px;margin:12px 0;border-left:5px solid var(--violet)}
+.rule b.w{font:700 16px Unbounded,Manrope,system-ui,sans-serif;color:var(--violet-d)}
+.ex{display:block;margin-top:6px;font-weight:700}
+.ex i{display:block;font-style:normal;color:var(--mute);font-weight:600;font-size:14px}
+.trick{position:relative;background:#FFF6CF;border-radius:18px;padding:16px 14px 14px;margin:18px 0 6px;border:2px dashed #F1C40F}
+.trick::before{content:"💡 ЛАЙФХАК";position:absolute;top:-12px;left:12px;font:800 11px Unbounded,Manrope,system-ui,sans-serif;background:var(--yellow);padding:4px 8px;border-radius:8px}
+.trap{position:relative;background:var(--red-bg);border-radius:18px;padding:16px 14px 14px;margin:18px 0 6px}
+.trap::before{content:"⚠️ ЛОВУШКА";position:absolute;top:-12px;left:12px;font:800 11px Unbounded,Manrope,system-ui,sans-serif;background:var(--red);color:#fff;padding:4px 8px;border-radius:8px}
+table.t{width:100%;border-collapse:separate;border-spacing:0 6px;font-size:14.5px}
+table.t td{background:#F7F5FF;padding:9px 10px;vertical-align:top}
+table.t td:first-child{border-radius:12px 0 0 12px;font-weight:800;color:var(--violet-d);white-space:nowrap}
+table.t td:last-child{border-radius:0 12px 12px 0}
+.mark{background:linear-gradient(transparent 55%,#FFE36E 55%);font-weight:800}
+
+/* quiz */
+.qmeta{display:flex;justify-content:space-between;align-items:center;color:var(--mute);font-weight:800;font-size:13px}
+.qtext{font:700 20px/1.45 Manrope;margin:16px 0 18px}
+.gap{display:inline-block;min-width:74px;border-bottom:3px solid var(--violet);margin:0 3px;text-align:center;color:var(--violet);padding:0 4px;border-radius:4px}
+.gap.ok{color:var(--green);border-color:var(--green);background:var(--green-bg)}
+.gap.bad{color:var(--red);border-color:var(--red);background:var(--red-bg)}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;padding:14px 14px;border-radius:18px;background:#fff;border:2px solid var(--line);box-shadow:0 4px 0 var(--line);
+  font-weight:800;font-size:17px;text-align:left;transition:transform .08s}
+.opt:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.opt .n{flex:none;width:30px;height:30px;border-radius:10px;background:#F1EDFF;color:var(--violet-d);display:grid;place-items:center;font:800 13px Unbounded,Manrope,system-ui,sans-serif}
+.opt.ok{border-color:var(--green);background:var(--green-bg);box-shadow:0 4px 0 #9EE3BD}
+.opt.ok .n{background:var(--green);color:#fff}
+.opt.bad{border-color:var(--red);background:var(--red-bg);box-shadow:0 4px 0 #F7AEB6;animation:shake .3s}
+.opt.bad .n{background:var(--red);color:#fff}
+.opt.dim{opacity:.45}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:18px 16px calc(18px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .25s ease;border-radius:26px 26px 0 0}
+.sheet.show{transform:none}
+.sheet.good{background:var(--green-bg)}.sheet.badd{background:var(--red-bg)}
+.sheet .in{max-width:720px;margin:0 auto}
+.sheet h3{font-size:19px;margin-bottom:6px}
+.sheet.good h3{color:var(--green-d)}.sheet.badd h3{color:var(--red-d)}
+.sheet p{margin:0 0 14px;font-weight:600}
+.bottom{position:fixed;left:0;right:0;bottom:0;padding:14px 16px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 30%);z-index:4}
+.bottom .in{max-width:720px;margin:0 auto}
+
+/* exam text */
+.etext{font-size:17px;line-height:1.85;font-weight:600}
+.etext .gn{display:inline-flex;align-items:center;gap:4px;padding:1px 9px;border-radius:10px;background:#EEE8FF;color:var(--violet-d);font-weight:800;white-space:nowrap;cursor:pointer}
+.etext .gn.filled{background:var(--violet);color:#fff}
+.etext .gn.ok{background:var(--green);color:#fff}.etext .gn.bad{background:var(--red);color:#fff}
+.grow{margin-top:14px;padding:14px;border-radius:20px;background:#F7F5FF}
+.grow .h{display:flex;align-items:center;gap:8px;font:700 14px Unbounded,Manrope,system-ui,sans-serif;margin-bottom:10px}
+.grow .h .gnum{background:var(--violet);color:#fff;border-radius:10px;padding:3px 9px}
+.minis{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mini{padding:11px 10px;border-radius:14px;background:#fff;border:2px solid var(--line);font-weight:800;text-align:left;display:flex;gap:8px;align-items:center}
+.mini .n{font:800 12px Unbounded,Manrope,system-ui,sans-serif;color:var(--violet-d)}
+.mini.sel{border-color:var(--violet);background:#EEE8FF}
+.mini.ok{border-color:var(--green);background:var(--green-bg)}
+.mini.bad{border-color:var(--red);background:var(--red-bg)}
+.expl{margin-top:10px;font-size:14.5px;font-weight:600}
+.expl b{color:var(--green-d)}
+
+/* results */
+.result{text-align:center;padding:34px 18px}
+.big{font-size:84px;line-height:1;animation:bounce 1s ease infinite alternate}
+@keyframes bounce{to{transform:translateY(-10px) rotate(-6deg)}}
+.result h2{font-size:26px;margin:16px 0 8px}
+.result p{color:var(--mute);font-weight:700;margin:0 0 18px}
+.pills{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:16px 0 24px}
+.pill{background:#fff;border-radius:18px;padding:12px 16px;box-shadow:0 4px 0 var(--line);font-weight:800}
+.pill b{display:block;font:800 22px Unbounded,Manrope,system-ui,sans-serif;color:var(--violet)}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:30;overflow:hidden}
+.confetti i{position:absolute;top:-20px;width:10px;height:16px;border-radius:3px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+
+@media (min-width:640px){.wrap{padding:24px 24px 120px}.card{padding:28px 28px}.hero{padding:34px 32px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="sheet" id="sheet"><div class="in"><h3 id="sh-h"></h3><p id="sh-p"></p><button class="btn wide" id="sh-b">Дальше</button></div></div>
+
+<script>
+/* ============ ДАННЫЕ КУРСА ============ */
+const L=(title,html)=>({type:'learn',title,html});
+const Q=(title,qs)=>({type:'quiz',title,qs});
+const T=(title,text,gaps,start=1)=>({type:'text',title,text,gaps,start});
+const q=(s,o,a,e)=>({s,o,a,e});  // a — номер верного (1–4)
+const g=(o,a,e)=>({o,a,e});
+const R=(w,body)=>`<div class="rule"><b class="w">${w}</b>${body}</div>`;
+const EX=(en,ru)=>`<span class="ex">${en}<i>${ru}</i></span>`;
+
+const MODULES=[
+/* ---------- 1 ---------- */
+{id:'start',emoji:'🧭',title:'Как устроены 30–36',sub:'Формат и алгоритм решения',color:'#7C4DFF',steps:[
+L('Что проверяют в 30–36',`
+<p>Тебе дают текст на ~200 слов. В нём <span class="mark">7 пропусков</span> (30–36), под каждым 4 варианта. Выбираешь номер ответа. Каждый пропуск — 1 балл, всего <b>7 первичных баллов</b>.</p>
+<p>Главная фишка: все 4 варианта почти всегда <b>похожи по смыслу</b>. На русский они переводятся одинаково («сказать», «сделать», «получить»). Поэтому проверяют не перевод, а <b>сочетаемость</b>: с какими словами дружит слово.</p>
+<table class="t">
+<tr><td>Ловушка 1</td><td>say / tell / speak / talk, make / do</td></tr>
+<tr><td>Ловушка 2</td><td>слова-близнецы: rise/raise, win/beat, job/work…</td></tr>
+<tr><td>Ловушка 3</td><td>фразовые глаголы: give up, turn out, look after…</td></tr>
+<tr><td>Ловушка 4</td><td>предлог после пропуска: depend <u>on</u>, consist <u>of</u></td></tr>
+<tr><td>Ловушка 5</td><td>связки и устойчивые сочетания: despite, unless, pay attention</td></tr>
+</table>
+<p>Каждой ловушке — свой модуль. Ты учишь кусочек и сразу его решаешь.</p>`),
+L('Алгоритм на 30 секунд',`
+<div class="rule"><b class="w">1.</b> Прочитай <b>всё предложение</b>, а не два слова вокруг пропуска.<br>
+<b class="w">2.</b> Посмотри, что стоит <b>сразу после</b> пропуска: предлог? человек? <i>-ing</i>? <i>to</i>?<br>
+<b class="w">3.</b> Подставь по очереди все 4 варианта.<br>
+<b class="w">4.</b> Вычеркни те, что не сочетаются с соседними словами.<br>
+<b class="w">5.</b> Остались два? Побеждает то, что образует <b>устойчивое сочетание</b>.</div>
+<p>Смотри, как это работает:</p>
+<p><b>My grandmother always ___ us stories.</b><br>1) said 2) told 3) spoke 4) talked</p>
+<p>После пропуска стоит <b>us</b> (кому) и <b>stories</b> (что). Схема «<b>кому + что</b>» есть только у <b>tell</b>. Ответ — 2.</p>
+<div class="trick">Не переводи на русский! По-русски «сказала / рассказала / говорила нам истории» звучат почти нормально. Английский решает не смысл, а то, какое слово дружит с соседями.</div>`),
+Q('Разминка',[
+ q('My grandmother always ___ us stories about her childhood.',['said','told','spoke','talked'],2,'tell + кому + что: tell us stories. У say нет «кому» без to.'),
+ q('Could you ___ me a favour and close the window?',['make','do','give','take'],2,'Устойчивое: do sb a favour — сделать одолжение.'),
+ q('Hurry up or we will ___ the train!',['lose','miss','skip','fail'],2,'Опоздать на транспорт = miss the train/bus. Lose — потерять предмет.'),
+ q('Our school team ___ the match yesterday.',['won','beat','earned','gained'],1,'Win + соревнование (match, game, prize). Beat + соперник.'),
+])]},
+/* ---------- 2 ---------- */
+{id:'say',emoji:'🗣️',title:'Say, tell, speak, talk + make / do',sub:'Самые частые глаголы в 30–36',color:'#FF4FA3',steps:[
+L('Say / tell / speak / talk',`
+<p>Все четыре — «говорить». Но у каждого своя схема:</p>
+${R('SAY',' — что-то (слова, мысль). Если есть человек — только через <b>to</b>.'+EX('He said that he was tired.','Он сказал, что устал.')+EX('What did she say to you?','Что она тебе сказала?'))}
+${R('TELL',' — <b>кому + что</b>. Человек ставится сразу, без to.'+EX('Tell me the truth.','Скажи мне правду.')+'<br>Устойчивые: <b>tell the truth / a lie / a story / a joke / the time / the difference</b>; tell sb to do sth.')}
+${R('SPEAK',' — язык, официальная речь, громкость.'+EX('She speaks three languages.','Она говорит на трёх языках.')+'<br><b>speak English, speak at a conference, speak up</b> (говори громче), speak to the manager.')}
+${R('TALK',' — болтать, обсуждать, разговор.'+EX('We talked about music for hours.','Мы часами болтали о музыке.')+'<br><b>talk to/with sb, talk about sth, talk nonsense, talk sb into doing sth</b> (уговорить).')}
+<div class="trick">Видишь после пропуска <b>человека без to</b> → это <b>tell</b>. Видишь <b>язык</b> → <b>speak</b>. Видишь <b>that</b> или прямую речь → <b>say</b>. Видишь <b>about</b> → чаще всего <b>talk</b>.</div>`),
+Q('Practice: say / tell / speak / talk',[
+ q('He ___ that he would be late.',['said','told','spoke','talked'],1,'После пропуска сразу that, без человека → say.'),
+ q('Can you ___ the difference between these two photos?',['say','tell','speak','talk'],2,'Устойчивое: tell the difference — отличить.'),
+ q('How many languages do you ___?',['say','tell','speak','talk'],3,'Языки → speak.'),
+ q('Stop ___ nonsense and listen to me!',['saying','telling','speaking','talking'],4,'Устойчивое: talk nonsense — нести чушь.'),
+ q('Don’t believe him — he never ___ the truth.',['says','tells','speaks','talks'],2,'tell the truth / tell a lie.'),
+ q('My friends finally ___ me into joining the gym.',['said','told','spoke','talked'],4,'talk sb into doing sth — уговорить.'),
+ q('Could you ___ up, please? We can’t hear you at the back.',['say','tell','speak','talk'],3,'speak up — говорить громче.'),
+ q('What did she ___ to you?',['say','tell','speak','talk'],1,'Что-то + to + человек → say sth to sb.'),
+]),
+L('Make или do?',`
+<p>Оба — «делать». Простое правило:</p>
+${R('MAKE',' — <b>создаём</b> что-то новое, результат, которого не было.<br><b>make a mistake, a decision, a choice, an effort, progress, money, a noise, friends, an impression, a difference, a phone call, a cake, sure, up one’s mind</b>')}
+${R('DO',' — <b>выполняем</b> действие, работу, обязанность.<br><b>do homework, the washing-up, the shopping, business, research, an exercise, sport, your best, damage, harm, good, sb a favour</b>')}
+<div class="trap">По-русски «делать ошибку», «принимать решение», «зарабатывать деньги», «шуметь» — разные глаголы, а в английском все они с <b>make</b>. Учи их как готовые блоки, а не переводом.</div>
+<div class="trick">Запомни фразу: <b>“Do your best, make no excuses.”</b> Do — про работу и старание, make — про результат.</div>`),
+Q('Practice: make / do',[
+ q('Everybody ___ mistakes, so don’t worry.',['makes','does','takes','gets'],1,'make a mistake.'),
+ q('I haven’t ___ my homework yet.',['made','done','taken','got'],2,'do homework.'),
+ q('We have to ___ a decision by Friday.',['make','do','get','give'],1,'make a decision — принять решение.'),
+ q('Fresh air will ___ you good.',['make','do','give','bring'],2,'do sb good — пойти на пользу.'),
+ q('She is ___ great progress in English.',['making','doing','getting','taking'],1,'make progress.'),
+ q('The storm ___ a lot of damage to the town.',['made','did','took','gave'],2,'do damage / do harm.'),
+ q('Try not to ___ any noise — the baby is sleeping.',['make','do','give','take'],1,'make a noise.'),
+ q('Just ___ your best and everything will be fine.',['make','do','take','give'],2,'do your best — постараться.'),
+ q('His speech ___ a strong impression on everyone.',['made','did','took','gave'],1,'make an impression on sb.'),
+]),
+T('Мини-ЕГЭ: собери всё вместе',
+ 'Last summer my cousin Lena decided to learn photography. At first she [1] a lot of mistakes, but her teacher always [2] her not to give up. “Just [3] your best,” he would [4]. Lena [5] a real effort, and soon she was [6] great progress. Now her photos [7] a strong impression on everyone who sees them.',
+ [g(['did','made','took','had'],2,'make a mistake.'),
+  g(['said','told','spoke','talked'],2,'tell sb (not) to do sth — человек сразу после пропуска.'),
+  g(['make','do','take','give'],2,'do your best.'),
+  g(['say','tell','speak','talk'],1,'Прямая речь → say.'),
+  g(['did','made','took','gave'],2,'make an effort.'),
+  g(['making','doing','taking','getting'],1,'make progress.'),
+  g(['do','make','take','give'],2,'make an impression.')])
+]},
+/* ---------- 3 ---------- */
+{id:'twins',emoji:'🔍',title:'Слова-близнецы',sub:'Похожи по смыслу, но не взаимозаменяемы',color:'#2E8BFF',steps:[
+L('Смотреть и слушать',`
+${R('LOOK',' — <b>посмотреть</b> намеренно, обязательно с <b>at</b>.'+EX('Look at this picture!','Посмотри на эту картинку!'))}
+${R('SEE',' — <b>видеть</b> (глаза просто работают). Ещё: see a film в кино, see a doctor.'+EX('I can’t see anything without glasses.','Я ничего не вижу без очков.'))}
+${R('WATCH',' — <b>наблюдать</b> за тем, что движется: TV, match, film. Ещё «присмотреть».'+EX('We watched TV all evening.','Мы весь вечер смотрели телик.'))}
+${R('HEAR / LISTEN',' — <b>hear</b> = слышать (само), <b>listen to</b> = слушать (стараться).'+EX('Did you hear that noise?','Ты слышал этот шум?')+EX('Listen to me carefully.','Слушай меня внимательно.'))}
+<div class="trick">Есть <b>at</b> после пропуска → <b>look</b>. Есть <b>to</b> и речь о звуке → <b>listen</b>. «Смотреть телевизор» — всегда <b>watch TV</b>.</div>`),
+Q('Practice: look / see / watch / hear / listen',[
+ q('We spent the whole evening ___ TV.',['looking','seeing','watching','viewing'],3,'watch TV — устойчиво.'),
+ q('___ at this picture! Isn’t it beautiful?',['Look','See','Watch','Notice'],1,'После пропуска at → look at.'),
+ q('I can’t ___ anything without my glasses.',['look','see','watch','view'],2,'see — способность видеть.'),
+ q('Please ___ carefully: I’ll say it only once.',['hear','listen','look','notice'],2,'listen — специально слушать.'),
+ q('Did you ___ that strange noise?',['hear','listen','sound','watch'],1,'hear — звук сам долетел.'),
+ q('Can you ___ my bag while I buy a coffee?',['look','see','watch','view'],3,'watch sth — присмотреть за чем-то.'),
+]),
+L('Rise / raise, lie / lay',`
+${R('RISE (rose, risen)',' — подниматься <b>само</b>. Без дополнения.'+EX('The sun rises in the east. Prices have risen.','Солнце встаёт. Цены выросли.'))}
+${R('RAISE (raised, raised)',' — поднимать <b>что-то</b>.'+EX('Raise your hand. They raised money for charity.','Подними руку. Они собрали деньги.')+'<br>Ещё: <b>raise children</b> (растить), <b>raise a question</b>.')}
+${R('LIE (lay, lain)',' — лежать. <b>-ing: lying</b>.'+EX('The cat was lying on the sofa.','Кот лежал на диване.'))}
+${R('LAY (laid, laid)',' — класть <b>что-то</b>. lay the table — накрыть на стол.'+EX('She laid the baby in the bed.','Она положила малыша в кроватку.'))}
+<div class="trap"><b>lay</b> — это и «класть» (настоящее), и «лежал» (прошедшее от lie)! Смотри, есть ли после глагола <b>что-то, что кладут</b>.</div>
+<div class="trick">Есть дополнение после пропуска (рука, деньги, дети) → <b>raise / lay</b>. Нет дополнения → <b>rise / lie</b>.</div>`),
+Q('Practice: rise / raise / lie / lay',[
+ q('The sun ___ in the east.',['rises','raises','lifts','grows'],1,'Солнце поднимается само → rise.'),
+ q('If you have a question, ___ your hand.',['rise','raise','grow','arise'],2,'Поднять что-то (руку) → raise.'),
+ q('Prices have ___ by 10% this year.',['raised','risen','lifted','arisen'],2,'Цены растут сами → rise, 3-я форма risen.'),
+ q('The cat was ___ on the sofa all day.',['lying','laying','putting','setting'],1,'Лежать → lie → lying.'),
+ q('She gently ___ the baby in the bed.',['lay','laid','lied','lain'],2,'Положить кого-то → lay → laid.'),
+ q('It’s not easy to ___ three children on your own.',['rise','raise','grow','arise'],2,'raise children — растить детей.'),
+]),
+L('Win / beat / earn / gain + reach / achieve / arrive',`
+<table class="t">
+<tr><td>win</td><td>соревнование, приз: <b>win a match, a prize, a competition</b></td></tr>
+<tr><td>beat</td><td>соперника: <b>beat Spain, beat a friend at chess</b></td></tr>
+<tr><td>earn</td><td>заработать трудом: <b>earn money, earn a living, earn respect</b></td></tr>
+<tr><td>gain</td><td>постепенно получить: <b>gain experience, gain weight, gain popularity</b></td></tr>
+</table>
+<table class="t">
+<tr><td>reach</td><td>достичь места/уровня, <b>без предлога</b>: reach the top, reach London</td></tr>
+<tr><td>arrive</td><td>прибыть, нужен предлог: <b>arrive in</b> (город, страна), <b>arrive at</b> (здание)</td></tr>
+<tr><td>get</td><td>добраться, нужен <b>to</b>: get to school</td></tr>
+<tr><td>achieve</td><td>добиться усилием: <b>achieve success, a goal, results</b></td></tr>
+</table>
+<div class="trick">После пропуска <b>сразу место</b> → reach. Стоит <b>in / at</b> → arrive. Стоит <b>to</b> → get. Wins — <b>что</b>, beat — <b>кого</b>.</div>`),
+Q('Practice: win / beat / earn / gain / reach',[
+ q('Our team ___ the championship last year.',['won','beat','earned','gained'],1,'Соревнование → win.'),
+ q('Spain ___ Italy 3–1 in the final.',['won','beat','earned','gained'],2,'Соперник → beat.'),
+ q('How much does a nurse ___ in your country?',['win','beat','earn','gain'],3,'Деньги за работу → earn.'),
+ q('He ___ a lot of experience working abroad.',['won','beat','earned','gained'],4,'gain experience.'),
+ q('We ___ in London late at night.',['reached','arrived','got','achieved'],2,'После пропуска in → arrive in.'),
+ q('It took us three hours to ___ the top of the mountain.',['reach','arrive','get','achieve'],1,'Место без предлога → reach.'),
+ q('She worked hard and ___ great success.',['reached','arrived','got','achieved'],4,'achieve success.'),
+]),
+L('Job / work / career, trip / journey / travel / voyage',`
+<table class="t">
+<tr><td>job</td><td>конкретное место работы, <b>исчисляемое</b>: a job, find a new job</td></tr>
+<tr><td>work</td><td>работа вообще, <b>неисчисляемое</b>: a lot of work, go to work</td></tr>
+<tr><td>career</td><td>карьера за всю жизнь: a successful career</td></tr>
+<tr><td>profession</td><td>профессия с образованием: the medical profession</td></tr>
+</table>
+<table class="t">
+<tr><td>trip</td><td>короткая поездка туда и обратно: a weekend trip, a business trip</td></tr>
+<tr><td>journey</td><td>путь из А в Б, часто долгий: the journey took 7 days</td></tr>
+<tr><td>travel</td><td>путешествия как явление, <b>неисчисляемое</b>: air travel, I love travel</td></tr>
+<tr><td>voyage</td><td>долгое путешествие по морю/в космос</td></tr>
+</table>
+<div class="trap">Не бывает «<s>a work</s>» в значении «место работы» и «<s>a travel</s>». Перед пропуском стоит <b>a</b> → это job / trip / journey.</div>`),
+Q('Practice: job / work / trip / journey…',[
+ q('My dad has found a new ___ in a bank.',['job','work','career','profession'],1,'a + место работы → job.'),
+ q('I have a lot of ___ to do today.',['job','work','career','profession'],2,'a lot of + неисчисляемое → work.'),
+ q('She had a long and successful ___ as a singer.',['job','work','career','occupation'],3,'Путь за всю жизнь → career.'),
+ q('How was your weekend ___ to Paris?',['journey','trip','travel','voyage'],2,'Короткая поездка → trip.'),
+ q('The ___ from Moscow to Vladivostok by train takes about a week.',['journey','trip','travel','voyage'],1,'Долгий путь из А в Б → journey.'),
+ q('Air ___ is becoming cheaper every year.',['journey','trip','travel','voyage'],3,'Явление, неисчисляемое → travel.'),
+ q('The Titanic sank on its first ___.',['journey','trip','travel','voyage'],4,'По морю → voyage.'),
+]),
+L('Remind / lend / borrow / prevent / avoid / protect',`
+${R('REMEMBER vs REMIND',' — remember = помнить сам; <b>remind sb of/about sth</b> = напоминать кому-то.'+EX('This song reminds me of summer.','Эта песня напоминает мне о лете.'))}
+${R('LEND vs BORROW',' — <b>lend</b> = дать взаймы (от тебя); <b>borrow</b> = взять взаймы (к тебе).'+EX('Can you lend me your pen? — Can I borrow your pen?','Одолжишь ручку? — Можно взять ручку?'))}
+${R('PREVENT / AVOID / PROTECT',' — <b>prevent sb from doing</b> = помешать; <b>avoid doing</b> = избегать; <b>protect sb from sth</b> = защищать.'+EX('Sunscreen protects your skin from the sun.','Крем защищает кожу от солнца.'))}
+<div class="trick"><b>L</b>end — от меня <b>L</b>етит к тебе. <b>B</b>orrow — <b>Б</b>еру себе.</div>`),
+Q('Practice: remind / lend / borrow / avoid…',[
+ q('This song always ___ me of my childhood.',['remembers','reminds','memorizes','recalls'],2,'remind sb of sth.'),
+ q('Can you ___ me your pen for a minute?',['borrow','lend','take','owe'],2,'Дать мне → lend.'),
+ q('Can I ___ your bike tomorrow?',['borrow','lend','give','owe'],1,'Взять себе → borrow.'),
+ q('Sunscreen ___ your skin from the sun.',['prevents','avoids','protects','saves'],3,'protect sth from sth.'),
+ q('Try to ___ eating fast food.',['prevent','avoid','protect','escape'],2,'avoid doing sth.'),
+ q('Heavy rain ___ us from going to the beach.',['prevented','avoided','protected','defended'],1,'prevent sb from doing.'),
+]),
+L('Fit / suit / match + offer / suggest / advise',`
+<table class="t">
+<tr><td>fit</td><td>подходит <b>по размеру</b>: The jeans don’t fit me.</td></tr>
+<tr><td>suit</td><td><b>идёт</b>, к лицу: Red suits you.</td></tr>
+<tr><td>match</td><td>сочетается с чем-то: Your bag matches your shoes.</td></tr>
+</table>
+<table class="t">
+<tr><td>offer</td><td>предложить <b>себя / вещь</b>: offer to help, offer sb a cup of tea</td></tr>
+<tr><td>suggest</td><td>предложить <b>идею</b>: suggest doing, suggest that…</td></tr>
+<tr><td>advise</td><td>советовать: <b>advise sb to do sth</b></td></tr>
+</table>
+<div class="trap">Нельзя «<s>suggest me to do</s>»! Если после пропуска <b>человек + to</b> → advise. Если <b>to + глагол</b> без человека → offer. Если <b>-ing</b> → suggest.</div>
+<p>И ещё: <b>cost</b> — сколько стоит (the cost of living), <b>price</b> — цена товара, <b>value</b> — ценность.</p>`),
+Q('Practice: fit / suit / match / offer…',[
+ q('This dress doesn’t ___ me — it’s too small.',['fit','suit','match','go'],1,'Размер → fit.'),
+ q('Red really ___ you, you should wear it more often.',['fits','suits','matches','goes'],2,'Идёт к лицу → suit.'),
+ q('Your shoes perfectly ___ your bag.',['fit','suit','match','go'],3,'Сочетается → match.'),
+ q('He ___ to help me with the heavy bags.',['offered','suggested','advised','recommended'],1,'to + глагол без человека → offer.'),
+ q('I ___ going to the cinema tonight.',['offer','suggest','invite','ask'],2,'-ing после пропуска → suggest.'),
+ q('The doctor ___ me to stay in bed.',['offered','suggested','advised','proposed'],3,'человек + to → advise.'),
+ q('The ___ of living in big cities is very high.',['cost','price','value','worth'],1,'Устойчивое: the cost of living.'),
+]),
+T('Мини-ЕГЭ: слова-близнецы',
+ 'Last year Mark started working in a café. It wasn’t his dream [1], but he [2] enough money to save for a [3] to Japan. Every morning a note on the fridge [4] him how much was left. In June he finally [5] in Tokyo. He [6] so many amazing things there that he has decided to [7] a travel blog.',
+ [g(['job','work','career','profession'],1,'Перед пропуском his dream, исчисляемое место → job.'),
+  g(['won','earned','gained','beat'],2,'Деньги за работу → earn.'),
+  g(['trip','travel','voyage','way'],1,'a + поездка с отдыхом → trip.'),
+  g(['remembered','reminded','memorized','noticed'],2,'remind sb (how much…).'),
+  g(['reached','arrived','got','achieved'],2,'После пропуска in → arrive in.'),
+  g(['looked','watched','saw','viewed'],3,'Увидел (результат зрения) → see/saw.'),
+  g(['raise','start','rise','arise'],2,'start a blog — начать блог. Rise/arise без дополнения, raise blog не говорят.')])
+]},
+/* ---------- 4 ---------- */
+{id:'phrasal',emoji:'🧩',title:'Фразовые глаголы',sub:'Глагол + частица = новое значение',color:'#FF8A3D',steps:[
+L('Give & look',`
+<p>В 30–36 часто дают <b>одинаковый глагол с разными частицами</b>. Учим гнёздами.</p>
+<table class="t">
+<tr><td>give up</td><td>бросить (привычку), сдаться: give up smoking</td></tr>
+<tr><td>give in</td><td>уступить, поддаться</td></tr>
+<tr><td>give away</td><td>раздать бесплатно; выдать секрет</td></tr>
+<tr><td>give back</td><td>вернуть</td></tr>
+</table>
+<table class="t">
+<tr><td>look after</td><td>заботиться, присматривать</td></tr>
+<tr><td>look for</td><td>искать</td></tr>
+<tr><td>look forward to</td><td>ждать с нетерпением (+ <b>-ing</b>!)</td></tr>
+<tr><td>look into</td><td>расследовать, изучать</td></tr>
+<tr><td>look up</td><td>найти в словаре/справочнике</td></tr>
+</table>
+<div class="trick">Иногда в варианте только глагол, а частица стоит в тексте <b>после пропуска</b>: «I’m looking ___ to the holidays». Тогда ищи слово, которое с этой частицей образует фразовый глагол.</div>`),
+Q('Practice: give & look',[
+ q('My grandfather ___ smoking ten years ago.',['gave up','gave in','gave away','gave back'],1,'give up — бросить привычку.'),
+ q('Who will ___ your dog while you’re on holiday?',['look after','look for','look up','look into'],1,'look after — присматривать.'),
+ q('The police are ___ the robbery.',['looking into','looking after','looking up','looking forward'],1,'look into — расследовать.'),
+ q('I’m really ___ to seeing you next week!',['looking forward','looking up','looking after','looking into'],1,'look forward to + -ing.'),
+ q('She ___ all her old toys to children in need.',['gave away','gave up','gave in','gave back'],1,'give away — раздать.'),
+ q('I’ve ___ my keys everywhere but I can’t find them.',['looked for','looked after','looked up','looked into'],1,'look for — искать.'),
+]),
+L('Turn & take',`
+<table class="t">
+<tr><td>turn down</td><td>отказать (offer, invitation); убавить звук</td></tr>
+<tr><td>turn up</td><td>появиться, прийти; прибавить звук</td></tr>
+<tr><td>turn out</td><td>оказаться: It turned out to be easy.</td></tr>
+<tr><td>turn off / on</td><td>выключить / включить</td></tr>
+</table>
+<table class="t">
+<tr><td>take after</td><td>быть похожим на родственника</td></tr>
+<tr><td>take off</td><td>взлетать; снимать одежду</td></tr>
+<tr><td>take up</td><td>начать заниматься (хобби, спорт)</td></tr>
+<tr><td>take over</td><td>взять под контроль, захватить</td></tr>
+</table>
+<div class="trick"><b>turn out + to be</b> — почти всегда ответ, если после пропуска стоит «to be».</div>`),
+Q('Practice: turn & take',[
+ q('She ___ the job offer because the salary was too low.',['turned down','turned up','turned out','turned off'],1,'turn down — отказаться.'),
+ q('We waited for an hour, but he never ___.',['turned up','turned down','turned out','turned off'],1,'turn up — появиться.'),
+ q('The weather ___ to be much better than we expected.',['turned out','turned up','turned down','turned over'],1,'turn out to be — оказаться.'),
+ q('Tom really ___ his father: they have the same smile.',['takes after','takes off','takes up','takes over'],1,'take after — пойти в родственника.'),
+ q('Our plane ___ at 6 a.m.',['took off','took up','took after','took over'],1,'take off — взлететь.'),
+ q('Last year I ___ yoga, and now I do it every day.',['took up','took off','took after','took over'],1,'take up — начать заниматься.'),
+]),
+L('Put, come, run',`
+<table class="t">
+<tr><td>put off</td><td>отложить: put off the meeting</td></tr>
+<tr><td>put up with</td><td>терпеть</td></tr>
+<tr><td>put on</td><td>надеть</td></tr>
+<tr><td>put out</td><td>потушить (fire, cigarette)</td></tr>
+<tr><td>come across</td><td>случайно наткнуться</td></tr>
+<tr><td>come up with</td><td>придумать (idea, plan)</td></tr>
+<tr><td>run out of</td><td>закончиться (у нас кончилось что-то)</td></tr>
+<tr><td>run into</td><td>случайно встретить</td></tr>
+</table>
+<div class="trick">Если в варианте <b>три слова</b> (put up with, come up with, run out of) — после них сразу идёт существительное. Это частая подсказка.</div>`),
+Q('Practice: put, come, run',[
+ q('Never ___ till tomorrow what you can do today.',['put off','put on','put out','put up'],1,'put off — откладывать.'),
+ q('I can’t ___ this noise any longer!',['put up with','put off','put on','put out'],1,'put up with — терпеть.'),
+ q('Firefighters quickly ___ the fire.',['put out','put off','put on','put up'],1,'put out — потушить.'),
+ q('I ___ an old photo of my mum while cleaning the attic.',['came across','came up','came over','came out'],1,'come across — случайно найти.'),
+ q('We need to ___ a new idea for the project.',['come up with','come across','come over','come out'],1,'come up with — придумать.'),
+ q('We’ve ___ milk, can you buy some?',['run out of','run into','run over','run away'],1,'run out of — закончиться.'),
+]),
+L('Break, bring, call, get, set, carry, find',`
+<table class="t">
+<tr><td>break down</td><td>сломаться (машина)</td></tr>
+<tr><td>break out</td><td>вспыхнуть, начаться (war, fire)</td></tr>
+<tr><td>bring up</td><td>воспитывать</td></tr>
+<tr><td>call off</td><td>отменить</td></tr>
+<tr><td>get over</td><td>оправиться (от болезни, расставания)</td></tr>
+<tr><td>set up</td><td>основать (company, business)</td></tr>
+<tr><td>set off</td><td>отправиться в путь</td></tr>
+<tr><td>carry on</td><td>продолжать (+ -ing)</td></tr>
+<tr><td>find out</td><td>узнать, выяснить</td></tr>
+</table>
+<div class="trick">Не зубри списком. Придумай для каждого глагола мини-историю: «машина <b>broke down</b>, поход <b>called off</b>, мы <b>carried on</b> пешком».</div>`),
+Q('Practice: break, bring, call…',[
+ q('The match was ___ because of heavy rain.',['called off','called up','called on','called back'],1,'call off — отменить.'),
+ q('Our car ___ in the middle of nowhere.',['broke down','broke out','broke up','broke into'],1,'break down — сломаться.'),
+ q('The Second World War ___ in 1939.',['broke out','broke down','broke up','broke in'],1,'break out — разразиться.'),
+ q('She was ___ by her grandparents in a small village.',['brought up','brought out','brought in','brought back'],1,'bring up — воспитать.'),
+ q('It took him two weeks to ___ the flu.',['get over','get on','get off','get up'],1,'get over — оправиться.'),
+ q('I want to ___ who broke the window.',['find out','look out','turn out','set out'],1,'find out — выяснить.'),
+ q('He ___ his own company at the age of 22.',['set up','set off','set out','set in'],1,'set up — основать.'),
+ q('We ___ early in the morning to avoid traffic.',['set off','set up','took up','gave in'],1,'set off — отправиться.'),
+]),
+T('Мини-ЕГЭ: фразовые глаголы',
+ 'Anna had always dreamt of opening her own bakery. Her friends told her to [1] the idea, but she didn’t listen. She [2] a simple plan and finally [3] a small shop in her town. At first everything went wrong: the oven [4] twice, and she almost [5] money. But Anna [6] working. Now her bakery is so popular that people [7] at seven in the morning to buy fresh croissants.',
+ [g(['give up','give in','give away','give out'],1,'give up the idea — отказаться от идеи.'),
+  g(['came up with','came across','came over','came out'],1,'come up with a plan — придумать план.'),
+  g(['set up','set off','took over','put up'],1,'set up a shop — открыть, основать.'),
+  g(['broke down','broke out','broke up','broke in'],1,'break down — сломаться о технике.'),
+  g(['ran out of','ran into','ran over','ran away'],1,'run out of money — остаться без денег.'),
+  g(['carried on','carried out','carried off','carried away'],1,'carry on doing — продолжать.'),
+  g(['turn up','turn down','turn out','turn off'],1,'turn up — приходить, появляться.')])
+]},
+/* ---------- 5 ---------- */
+{id:'prep',emoji:'📌',title:'Предлоги-подсказки',sub:'Слово после пропуска выдаёт ответ',color:'#18B866',steps:[
+L('Глагол + предлог',`
+<p>Это самая полезная подсказка в 30–36: <span class="mark">предлог после пропуска подходит только к одному варианту</span>.</p>
+<table class="t">
+<tr><td>on</td><td>depend on, rely on, insist on, concentrate on, congratulate sb on</td></tr>
+<tr><td>of</td><td>consist of, approve of, accuse sb of, remind sb of</td></tr>
+<tr><td>in</td><td>succeed in, take part in, believe in, specialize in</td></tr>
+<tr><td>to</td><td>belong to, apologize to sb, listen to, object to</td></tr>
+<tr><td>for</td><td>apologize for, blame sb for, pay for, apply for</td></tr>
+<tr><td>about</td><td>complain about, worry about, argue about</td></tr>
+<tr><td>from</td><td>prevent sb from, protect from, suffer from</td></tr>
+</table>
+<div class="trick">Сначала посмотри на предлог, потом на варианты. Часто три из четырёх сразу отпадают — с этим предлогом они просто не употребляются.</div>`),
+Q('Practice: глагол + предлог',[
+ q('The success of the trip ___ on the weather.',['depends','consists','belongs','succeeds'],1,'depend on.'),
+ q('The team ___ of five players.',['consists','includes','contains','involves'],1,'consist of. Include/contain/involve — без of.'),
+ q('Who does this phone ___ to?',['belong','own','have','possess'],1,'belong to.'),
+ q('He ___ in passing all his exams.',['succeeded','managed','achieved','reached'],1,'succeed in doing. Manage — to do.'),
+ q('She ___ him of stealing her money.',['accused','blamed','criticized','complained'],1,'accuse sb of. Blame — for.'),
+ q('My mum always ___ about the noise from our neighbours.',['complains','accuses','blames','criticizes'],1,'complain about.'),
+ q('Let me ___ you on passing your driving test!',['congratulate','praise','celebrate','admire'],1,'congratulate sb on sth.'),
+]),
+L('Прилагательное + предлог',`
+<table class="t">
+<tr><td>in</td><td>interested in</td></tr>
+<tr><td>at</td><td>good at, bad at, surprised at</td></tr>
+<tr><td>of</td><td>afraid of, proud of, fond of, aware of, tired of, capable of, full of</td></tr>
+<tr><td>for</td><td>famous for, responsible for, ready for</td></tr>
+<tr><td>on</td><td>keen on</td></tr>
+<tr><td>to</td><td>similar to, married to, kind to</td></tr>
+<tr><td>from</td><td>different from</td></tr>
+<tr><td>with</td><td>pleased with, angry with sb, satisfied with</td></tr>
+</table>
+<div class="trap"><b>keen on</b>, но <b>fond of</b> и <b>interested in</b> — все значат «увлекаться», но с разными предлогами. Именно на этом ловят.</div>`),
+Q('Practice: прилагательное + предлог',[
+ q('Venice is ___ for its canals.',['famous','popular','well','glad'],1,'famous for.'),
+ q('I’m really ___ on football.',['keen','fond','interested','crazy'],1,'keen on. Fond of, interested in, crazy about.'),
+ q('Your phone is very ___ to mine.',['similar','same','alike','like'],1,'similar to.'),
+ q('Who is ___ for this mess?',['responsible','guilty','blamed','careful'],1,'responsible for. Guilty of.'),
+ q('She’s very ___ of her son’s success.',['proud','glad','happy','pleased'],1,'proud of. Pleased with, happy about.'),
+ q('Are you ___ of the risks?',['aware','informed','known','noticed'],1,'aware of.'),
+]),
+L('Готовые фразы с предлогом',`
+<table class="t">
+<tr><td>by mistake</td><td>по ошибке</td></tr>
+<tr><td>on purpose</td><td>нарочно</td></tr>
+<tr><td>by chance / by accident</td><td>случайно</td></tr>
+<tr><td>on time / in time</td><td>вовремя (точно по расписанию / не опоздав)</td></tr>
+<tr><td>in advance</td><td>заранее</td></tr>
+<tr><td>in charge of</td><td>ответственный за</td></tr>
+<tr><td>out of order</td><td>не работает</td></tr>
+<tr><td>at first / at last</td><td>сначала / наконец</td></tr>
+<tr><td>in the end</td><td>в конце концов</td></tr>
+<tr><td>in fact / at least</td><td>на самом деле / по крайней мере</td></tr>
+</table>
+<div class="trick">Если предлог стоит <b>перед</b> пропуском, ищи существительное, которое с ним образует фразу: by ___ → mistake / chance; on ___ → purpose / time.</div>`),
+Q('Practice: фразы с предлогом',[
+ q('Sorry, I took your umbrella by ___.',['mistake','error','fault','wrong'],1,'by mistake.'),
+ q('He broke the vase on ___ — he was really angry.',['purpose','aim','goal','intention'],1,'on purpose.'),
+ q('We met by ___ at the airport.',['chance','luck','fortune','case'],1,'by chance.'),
+ q('The train left exactly on ___.',['time','hour','moment','minute'],1,'on time.'),
+ q('The lift is out of ___, so take the stairs.',['order','repair','function','working'],1,'out of order.'),
+ q('Who is in ___ of the project?',['charge','lead','head','power'],1,'in charge of.'),
+ q('Book the tickets in ___ — they sell out fast.',['advance','before','front','ahead'],1,'in advance.'),
+]),
+T('Мини-ЕГЭ: предлоги',
+ 'Last month our school [1] part in a city science fair. Our team [2] of four students, and I was in [3] of the presentation. At [4] I was very nervous, but our teacher [5] on practising every day. In the [6] we won second prize! I’m really [7] of my team.',
+ [g(['took','made','did','had'],1,'take part in.'),
+  g(['consisted','included','contained','involved'],1,'consist of.'),
+  g(['charge','lead','head','power'],1,'in charge of.'),
+  g(['first','start','beginning','once'],1,'at first. At the beginning — с the.'),
+  g(['insisted','relied','depended','counted'],1,'insist on doing — настаивать.'),
+  g(['end','last','final','finish'],1,'in the end.'),
+  g(['proud','glad','pleased','happy'],1,'proud of.')])
+]},
+/* ---------- 6 ---------- */
+{id:'link',emoji:'🔗',title:'Связки и маленькие слова',sub:'although, unless, such, few, still…',color:'#B05CFF',steps:[
+L('Although / despite / however',`
+${R('ALTHOUGH / EVEN THOUGH',' + <b>целое предложение</b> (подлежащее + глагол).'+EX('Although it was raining, we went out.','Хотя шёл дождь, мы вышли.'))}
+${R('DESPITE / IN SPITE OF',' + <b>существительное или -ing</b>. Никогда не «despite of»!'+EX('Despite the rain, we went out.','Несмотря на дождь, мы вышли.'))}
+${R('HOWEVER',' — «однако», начинает <b>новое предложение</b>, после него запятая.'+EX('The film was long. However, it was interesting.','Фильм длинный. Однако интересный.'))}
+<div class="trick">После пропуска <b>the + существительное</b> → despite. После пропуска <b>it was / he had</b> → although. После точки и с запятой → however.</div>`),
+Q('Practice: although / despite / however',[
+ q('___ the rain, we went for a walk.',['Despite','Although','However','Even'],1,'+ существительное → despite.'),
+ q('___ it was raining, we went for a walk.',['Although','Despite','However','In spite'],1,'+ предложение → although.'),
+ q('The film was very long. ___, it was really interesting.',['However','Although','Despite','Even'],1,'Новое предложение + запятая → however.'),
+ q('In ___ of his age, he still runs marathons.',['spite','despite','case','fact'],1,'in spite of.'),
+]),
+L('Unless / until / in case',`
+${R('UNLESS',' = <b>if not</b>, «если не».'+EX('You won’t pass unless you study.','Не сдашь, если не будешь учиться.'))}
+${R('UNTIL',' = «до тех пор, пока не».'+EX('Wait here until I come back.','Жди тут, пока я не вернусь.'))}
+${R('IN CASE',' = «на случай, если».'+EX('Take an umbrella in case it rains.','Возьми зонт на случай дождя.'))}
+<div class="trap">После unless глагол <b>без not</b>: unless you study (а не unless you don’t study). Отрицание уже внутри слова.</div>`),
+Q('Practice: unless / until / in case',[
+ q('You won’t pass the exam ___ you study harder.',['unless','until','if','in case'],1,'Если не будешь учиться → unless.'),
+ q('Wait here ___ I come back.',['until','unless','since','by'],1,'Пока не вернусь → until.'),
+ q('Take an umbrella ___ it rains.',['in case','unless','until','so'],1,'На случай, если → in case.'),
+]),
+L('So / such, few / little',`
+${R('SO + прилагательное',''+EX('The film was so boring that I fell asleep.','Фильм был таким скучным…'))}
+${R('SUCH + (a) + прил. + существительное',''+EX('It was such a boring film that I fell asleep.','Это был такой скучный фильм…'))}
+<table class="t">
+<tr><td>few</td><td>мало (исчисляемых), звучит негативно: few friends</td></tr>
+<tr><td>a few</td><td>несколько, немного — позитивно: a few friends</td></tr>
+<tr><td>little</td><td>мало (неисчисляемого): little time</td></tr>
+<tr><td>a little</td><td>немного, но хватает: a little money</td></tr>
+</table>
+<div class="trick">После пропуска стоит <b>a</b> или существительное → such. Только прилагательное → so. Время, деньги, вода — little. Люди, друзья, книги — few.</div>`),
+Q('Practice: so / such / few / little',[
+ q('It was ___ a boring film that I fell asleep.',['such','so','too','very'],1,'such + a + прил. + сущ.'),
+ q('The film was ___ boring that I fell asleep.',['so','such','too','very'],1,'so + прилагательное + that.'),
+ q('Hurry up! We have very ___ time.',['little','few','a few','many'],1,'time — неисчисляемое, «мало» → little.'),
+ q('I have ___ friends in London, so I’m never lonely there.',['a few','few','a little','little'],1,'Несколько (позитив), исчисляемое → a few.'),
+ q('Very ___ people came, so the party was boring.',['few','little','a few','a little'],1,'Мало людей (негатив) → few.'),
+]),
+L('Still / yet / already, even / ever, almost / most',`
+<table class="t">
+<tr><td>already</td><td>уже (раньше, чем ждали): I’ve already done it.</td></tr>
+<tr><td>yet</td><td>уже? / ещё не — в вопросах и отрицаниях, в конце: Have you done it yet?</td></tr>
+<tr><td>still</td><td>всё ещё: She still lives with her parents.</td></tr>
+<tr><td>even</td><td>даже: He didn’t even say goodbye.</td></tr>
+<tr><td>ever</td><td>когда-либо: Have you ever been to Rome?</td></tr>
+<tr><td>almost</td><td>почти: almost all, almost everyone</td></tr>
+<tr><td>most</td><td>большинство: most people, most of my friends</td></tr>
+</table>
+<div class="trap"><b>Most</b> people (большинство людей), но <b>almost</b> all people. «<s>Almost people</s>» — ошибка!</div>`),
+Q('Practice: still / yet / even / almost',[
+ q('Have you finished your essay ___?',['yet','still','already','ever'],1,'Вопрос, в конце → yet.'),
+ q('She’s 30, but she ___ lives with her parents.',['still','yet','already','ever'],1,'Всё ещё → still.'),
+ q('I’ve ___ seen this film, let’s watch something else.',['already','yet','still','ever'],1,'Уже → already.'),
+ q('He left without a word. He didn’t ___ say goodbye!',['even','ever','also','still'],1,'Даже → even.'),
+ q('___ all my friends have smartphones.',['Almost','Most','Mostly','The most'],1,'almost all.'),
+ q('___ people like chocolate.',['Most','Almost','Mostly','The most'],1,'Большинство людей → most people.'),
+]),
+T('Мини-ЕГЭ: связки',
+ '[1] Liam had never cooked before, he decided to make dinner for his family. It was [2] a difficult recipe that he almost gave up. There was very [3] time left, and he [4] hadn’t made the sauce. “[5] I hurry, everyone will be hungry,” he thought. [6] all the problems, the dinner was a success. [7] everyone asked for more!',
+ [g(['Although','Despite','However','Even'],1,'+ предложение (Liam had…) → although.'),
+  g(['such','so','too','very'],1,'+ a + прил. + сущ. → such.'),
+  g(['little','few','a few','a little'],1,'time, «мало» → little.'),
+  g(['still','yet','already','ever'],1,'всё ещё не сделал → still hadn’t.'),
+  g(['Unless','Until','If','In case'],1,'«Если не потороплюсь» → unless.'),
+  g(['Despite','Although','However','Even'],1,'+ all the problems (сущ.) → despite.'),
+  g(['Almost','Most','Mostly','The most'],1,'almost everyone.')])
+]},
+/* ---------- 7 ---------- */
+{id:'coll',emoji:'🤝',title:'Устойчивые сочетания',sub:'Слова, которые ходят парами',color:'#FF4D5E',steps:[
+L('Take, pay, keep',`
+<table class="t">
+<tr><td>take</td><td>take place, take part, take care of, take advantage of, take a photo, take a course, take notice</td></tr>
+<tr><td>pay</td><td>pay attention, pay a visit, pay a compliment</td></tr>
+<tr><td>keep</td><td>keep in touch, keep a secret, keep a promise, keep an eye on, keep calm, keep fit</td></tr>
+</table>
+<div class="trick">Эти сочетания нельзя «вывести логикой» — по-русски «уделять внимание», а по-английски <b>платить</b> (pay). Сделай карточки и проговаривай вслух целиком: <i>pay attention, pay attention…</i></div>`),
+Q('Practice: take / pay / keep',[
+ q('The concert will ___ place in the central park.',['take','make','have','hold'],1,'take place — состояться.'),
+ q('Please ___ attention to the last question.',['pay','give','make','take'],1,'pay attention.'),
+ q('Let’s ___ in touch after school ends!',['keep','hold','make','take'],1,'keep in touch.'),
+ q('Can you ___ a secret?',['keep','hold','save','make'],1,'keep a secret.'),
+ q('You should ___ advantage of this special offer.',['take','make','get','have'],1,'take advantage of.'),
+ q('We ___ a visit to our grandparents every Sunday.',['pay','give','take','do'],1,'pay a visit.'),
+]),
+L('Catch, lose, break, set, save + прилагательные',`
+<table class="t">
+<tr><td>catch</td><td>a cold, a bus/train, sb’s attention</td></tr>
+<tr><td>lose</td><td>weight, one’s temper (выйти из себя), one’s way (заблудиться)</td></tr>
+<tr><td>break</td><td>a promise, a record, the rules, the news (сообщить)</td></tr>
+<tr><td>set</td><td>a goal, a record, an example</td></tr>
+<tr><td>save</td><td>time, money, sb’s life</td></tr>
+</table>
+<table class="t">
+<tr><td>heavy</td><td>rain, traffic, smoker</td></tr>
+<tr><td>strong</td><td>coffee, wind, accent</td></tr>
+<tr><td>high / low</td><td>price, temperature, level</td></tr>
+</table>
+<div class="trap">По-русски «сильный дождь», но <b>heavy rain</b>, не strong rain. А «крепкий кофе» — <b>strong coffee</b>.</div>`),
+Q('Practice: catch / lose / break…',[
+ q('Wear a hat or you’ll ___ a cold.',['catch','take','make','hold'],1,'catch a cold.'),
+ q('Don’t ___ your temper — just stay calm.',['lose','break','miss','drop'],1,'lose one’s temper.'),
+ q('I’m sorry I ___ my promise.',['broke','lost','missed','dropped'],1,'break a promise.'),
+ q('Who is going to ___ the bad news to her?',['break','crack','split','smash'],1,'break the news.'),
+ q('We were late because of ___ traffic.',['heavy','strong','big','hard'],1,'heavy traffic.'),
+ q('I like my coffee very ___.',['strong','heavy','hard','powerful'],1,'strong coffee.'),
+ q('She can’t ___ up her mind about which dress to buy.',['make','take','do','set'],1,'make up one’s mind — решиться.'),
+ q('It’s important to ___ realistic goals.',['set','put','do','make'],1,'set a goal.'),
+]),
+T('Мини-ЕГЭ: сочетания',
+ 'Last week our class [1] a visit to a science museum. The guide asked us to [2] calm and [3] attention to the rules. Mia almost [4] her temper when she wasn’t allowed to [5] photos in the dinosaur hall. Still, everyone loved the trip, and we promised to [6] in touch with the guide. Next time we want to [7] part in the museum’s science quiz.',
+ [g(['paid','gave','made','did'],1,'pay a visit.'),
+  g(['keep','hold','save','stay'],1,'keep calm.'),
+  g(['pay','give','make','take'],1,'pay attention.'),
+  g(['lost','broke','missed','caught'],1,'lose one’s temper.'),
+  g(['take','make','do','have'],1,'take photos.'),
+  g(['keep','hold','make','take'],1,'keep in touch.'),
+  g(['take','make','have','do'],1,'take part in.')])
+]},
+/* ---------- 8 ---------- */
+{id:'exam',emoji:'🏆',title:'Пробный ЕГЭ',sub:'Три полных текста, задания 30–36',color:'#FFB800',steps:[
+L('Перед финалом',`
+<p>Дальше — три текста ровно в формате экзамена: пропуски 30–36, по 4 варианта. Здесь всё вперемешку: say/tell, близнецы, фразовые, предлоги, связки, сочетания.</p>
+<div class="rule"><b class="w">Как решать:</b><br>1. Сначала быстро прочитай весь текст, не выбирая ответы.<br>2. Решай по порядку, каждый раз проверяй слово после пропуска.<br>3. Сомневаешься — вычеркни 2 заведомо лишних варианта и выбери из оставшихся.<br>4. Не оставляй пропуски пустыми: за неверный ответ баллы не снимают.</div>
+<div class="trick">Цель — 6–7 из 7. Если в тексте ошибка, после проверки прочитай объяснение и вернись в нужный модуль. Ошибки из практики попадут в «Работу над ошибками» на главной.</div>`),
+T('Вариант 1 · A weekend in the mountains',
+ 'Last autumn my friends and I decided to spend a weekend in the mountains. We had been looking [30] to the trip for weeks. On Saturday we [31] off early in the morning. The weather [32] out to be perfect: sunny and warm. After four hours of walking we finally [33] the top. Max [34] lots of photos, and I just enjoyed the view. On the way back Kate [35] her way, but luckily we found her quickly. It was [36] an amazing weekend that we are already planning our next trip.',
+ [g(['forward','ahead','after','up'],1,'look forward to — ждать с нетерпением.'),
+  g(['set','put','took','got'],1,'set off — отправиться в путь.'),
+  g(['turned','came','went','got'],1,'turn out to be — оказаться.'),
+  g(['reached','arrived','got','achieved'],1,'Место без предлога → reach.'),
+  g(['took','made','did','had'],1,'take photos.'),
+  g(['lost','missed','dropped','broke'],1,'lose one’s way — заблудиться.'),
+  g(['such','so','too','very'],1,'+ an + прил. + сущ. → such.')],30),
+T('Вариант 2 · My first job',
+ 'When I was sixteen, I got my first [30] at a pet shop. My main task was to look [31] the animals. It wasn’t easy: I had to [32] attention to every little detail. Once I left a cage open by [33], and a parrot flew around the shop for an hour! My boss didn’t [34] his temper, though. He just laughed and [35] me to be more careful next time. I [36] only a little money that summer, but I learned a lot.',
+ [g(['job','work','career','profession'],1,'a + место работы → job.'),
+  g(['after','for','into','up'],1,'look after — присматривать, заботиться.'),
+  g(['pay','give','make','take'],1,'pay attention.'),
+  g(['mistake','error','fault','wrong'],1,'by mistake.'),
+  g(['lose','break','miss','drop'],1,'lose one’s temper.'),
+  g(['told','said','spoke','talked'],1,'tell sb to do sth.'),
+  g(['earned','won','gained','beat'],1,'earn money.')],30),
+T('Вариант 3 · Learning online',
+ 'Nowadays more and more students [30] online courses. It is convenient: you can study wherever you want. [31], online learning has its problems. Many students find it hard to [32] on their studies at home, and some even [33] up after a few weeks. Experts say that the key to success is to [34] clear goals and to [35] distractions like social media. If you do that, online courses can help you [36] a lot of time and money.',
+ [g(['take','make','do','have'],1,'take a course.'),
+  g(['However','Although','Despite','Unless'],1,'Новое предложение + запятая → however.'),
+  g(['concentrate','consist','depend','insist'],1,'concentrate on studies — сосредоточиться.'),
+  g(['give','turn','put','take'],1,'give up — сдаться, бросить.'),
+  g(['set','put','make','do'],1,'set a goal.'),
+  g(['avoid','prevent','protect','escape'],1,'avoid distractions — избегать.'),
+  g(['save','spare','keep','protect'],1,'save time and money.')],30),
+]},
+];
+
+/* ============ СОСТОЯНИЕ ============ */
+const KEY='ege-en-30-36-v1';
+let S={xp:0,done:{},wrong:{},right:0,total:0};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const sk=(mi,si)=>MODULES[mi].id+':'+si;
+const qid=(mi,si,qi)=>MODULES[mi].id+':'+si+':'+qi;
+const QMAP={};
+/* варианты в текстах перемешиваем один раз с фиксированным зерном, чтобы ответ не стоял всегда первым */
+let seed=20270;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+MODULES.forEach(m=>m.steps.forEach(s=>{if(s.type==='text')s.gaps.forEach(gp=>{
+  const right=gp.o[gp.a-1];const o=gp.o.slice();for(let i=o.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[o[i],o[j]]=[o[j],o[i]]}
+  gp.o=o;gp.a=o.indexOf(right)+1})}));
+MODULES.forEach((m,mi)=>m.steps.forEach((s,si)=>{if(s.type==='quiz')s.qs.forEach((x,qi)=>QMAP[qid(mi,si,qi)]={...x,_m:mi})}));
+
+/* ============ УТИЛИТЫ ============ */
+const $=s=>document.querySelector(s);
+const app=$('#app');
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const PRAISE=['Красота! 🔥','В точку! 🎯','Так держать! 💪','Идеально! ✨','Ты разносишь! 🚀','Огонь! ⚡'];
+const OOPS=['Почти! Разберём 👇','Не страшно, запомним 👇','Ловушка сработала 👇','Чуть-чуть мимо 👇'];
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function modProgress(mi){const m=MODULES[mi];const d=m.steps.filter((_,si)=>S.done[sk(mi,si)]).length;return {d,t:m.steps.length}}
+function totalProgress(){let d=0,t=0;MODULES.forEach((_,mi)=>{const p=modProgress(mi);d+=p.d;t+=p.t});return {d,t}}
+function scrollTop(){window.scrollTo({top:0,behavior:'instant'in window?'instant':'auto'})}
+function hideSheet(){$('#sheet').className='sheet'}
+
+/* ============ ГЛАВНАЯ ============ */
+function home(){
+  hideSheet();
+  const tp=totalProgress();const acc=S.total?Math.round(S.right/S.total*100):0;
+  const wrongN=Object.keys(S.wrong).filter(k=>QMAP[k]).length;
+  const next=findNext();
+  app.innerHTML=`<div class="wrap">
+  <section class="hero">
+    <span class="num">30–36</span>
+    <span class="sticker">ЕГЭ · английский</span>
+    <h1>Лексика без паники</h1>
+    <p>Учишь кусочек правила — сразу решаешь. Снова учишь — снова решаешь. В конце пишешь задания как на экзамене.</p>
+    <button class="btn yellow" id="go">${tp.d?'Продолжить':'Начать учиться'} →</button>
+    <div class="blob">📚</div>
+  </section>
+  <div class="stats">
+    <div class="stat"><b>${S.xp}</b><span>XP набрано</span></div>
+    <div class="stat"><b>${tp.d}/${tp.t}</b><span>шагов пройдено</span></div>
+    <div class="stat"><b>${acc}%</b><span>точность</span></div>
+  </div>
+  <div class="how"><h3>Как устроен курс</h3>
+    <div class="chain"><span class="chip l">📖 учим</span><span class="arrow">→</span><span class="chip q">✏️ решаем</span><span class="arrow">→</span><span class="chip l">📖 учим</span><span class="arrow">→</span><span class="chip q">✏️ решаем</span><span class="arrow">→</span><span class="chip t">📝 мини-ЕГЭ</span></div>
+  </div>
+  <div class="sec-title"><span class="sticker pink">Маршрут</span><h2>Модули</h2></div>
+  <div class="road">${MODULES.map((m,mi)=>{const p=modProgress(mi);const pct=Math.round(p.d/p.t*100);
+    return `<button class="node" data-m="${mi}">
+      <span class="ring" style="background:conic-gradient(${m.color} ${pct}%,#EEE9FF 0)"><i>${m.emoji}</i></span>
+      <span class="tx"><small>Модуль ${mi+1}</small><b>${esc(m.title)}</b><em>${esc(m.sub)} · ${p.d}/${p.t}</em></span>
+      ${p.d===p.t?'<span class="done-badge">✅</span>':''}</button>`}).join('')}</div>
+  <div class="sec-title"><span class="sticker blue">Бонус</span><h2>Прокачка</h2></div>
+  <div class="extra">
+    <button class="tile err" id="err"><span class="e">🩹</span><span><b>Работа над ошибками</b><br><span>${wrongN?wrongN+' заданий ждут':'Пока ошибок нет'}</span></span></button>
+    <button class="tile exam" id="exam"><span class="e">🏆</span><span><b>Пробный ЕГЭ</b><br><span>3 полных варианта</span></span></button>
+  </div>
+  <p class="foot">Прогресс сохраняется в этом браузере. <button id="reset">Сбросить прогресс</button></p>
+  </div>`;
+  $('#go').onclick=()=>{const n=findNext();n?openStep(n[0],n[1]):openStep(MODULES.length-1,1)};
+  app.querySelectorAll('.node').forEach(b=>b.onclick=()=>{const mi=+b.dataset.m;const m=MODULES[mi];
+    let si=m.steps.findIndex((_,i)=>!S.done[sk(mi,i)]);openStep(mi,si<0?0:si)});
+  $('#err').onclick=review;
+  $('#exam').onclick=()=>openStep(MODULES.length-1,0);
+  $('#reset').onclick=()=>{if(confirmReset()){S={xp:0,done:{},wrong:{},right:0,total:0};save();home()}};
+  scrollTop();
+}
+let resetArm=false;
+function confirmReset(){if(resetArm)return true;resetArm=true;$('#reset').textContent='Точно? Нажми ещё раз';setTimeout(()=>{resetArm=false},3000);return false}
+function findNext(){for(let mi=0;mi<MODULES.length;mi++)for(let si=0;si<MODULES[mi].steps.length;si++)if(!S.done[sk(mi,si)])return[mi,si];return null}
+
+/* ============ УРОК ============ */
+let cur={mi:0,si:0,review:null};
+function topbar(mi,si,total,label){
+  const segs=Array.from({length:total},(_,i)=>`<span class="${i<si?'on':i===si?'cur':''}"></span>`).join('');
+  return `<div class="topbar"><button class="x" id="close" aria-label="На главную">✕</button><div class="bar">${segs}</div><div class="xp">⚡ ${S.xp}</div></div>`;
+}
+function kind(s){return s.type==='learn'?'<span class="sticker">📖 Учим</span>':s.type==='quiz'?'<span class="sticker green">✏️ Решаем</span>':'<span class="sticker pink">📝 '+(s.start===30?'Формат ЕГЭ':'Мини-ЕГЭ')+'</span>'}
+function openStep(mi,si){
+  cur={mi,si,review:null};hideSheet();
+  const m=MODULES[mi],s=m.steps[si];
+  if(s.type==='learn')renderLearn(m,s,mi,si);
+  else if(s.type==='quiz')renderQuiz(s.qs.map((x,qi)=>({...x,id:qid(mi,si,qi)})),s.title,mi,si);
+  else renderText(m,s,mi,si);
+  scrollTop();
+}
+function bindClose(){$('#close').onclick=home}
+function completeStep(mi,si){S.done[sk(mi,si)]=true;save()}
+function nextStep(){
+  const {mi,si}=cur;const m=MODULES[mi];
+  if(si+1<m.steps.length)openStep(mi,si+1);else moduleDone(mi);
+}
+
+function renderLearn(m,s,mi,si){
+  app.innerHTML=`<div class="wrap">${topbar(mi,si,m.steps.length)}
+  <article class="card theory"><div class="kicker">${kind(s)}<span class="mod">${m.emoji} ${esc(m.title)}</span></div>
+  <h2>${s.title}</h2>${s.html}</article></div>
+  <div class="bottom"><div class="in"><button class="btn wide" id="nx">Понятно, дальше →</button></div></div>`;
+  bindClose();
+  $('#nx').onclick=()=>{if(!S.done[sk(mi,si)]){S.xp+=5}completeStep(mi,si);nextStep()};
+}
+
+function renderQuiz(items,title,mi,si,isReview){
+  let queue=shuffle(items.map((_,i)=>i)),missed=new Set(),firstOk=0,answered=0;
+  const totalQ=items.length;const m=isReview?null:MODULES[mi];
+  function draw(){
+    hideSheet();
+    const it=items[queue[0]];
+    const order=shuffle([0,1,2,3]);
+    const sentence=esc(it.s).replace('___','<span class="gap" id="gp">&nbsp;?&nbsp;</span>');
+    app.innerHTML=`<div class="wrap">${isReview?`<div class="topbar"><button class="x" id="close">✕</button><div class="bar"><span class="cur"></span></div><div class="xp">⚡ ${S.xp}</div></div>`:topbar(mi,si,m.steps.length)}
+    <article class="card"><div class="kicker">${isReview?'<span class="sticker pink">🩹 Ошибки</span>':kind({type:'quiz'})}<span class="mod">${esc(title)}</span></div>
+    <div class="qmeta" style="margin-top:14px"><span>Вопрос ${Math.min(answered+1,totalQ+missed.size)} · осталось ${queue.length}</span>${missed.has(queue[0])?'<span>🔁 повтор</span>':''}</div>
+    <div class="qtext">${sentence}</div>
+    <div class="opts">${order.map((oi,k)=>`<button class="opt" data-o="${oi}"><span class="n">${k+1}</span>${esc(it.o[oi])}</button>`).join('')}</div>
+    </article></div>`;
+    $('#close').onclick=home;
+    app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>choose(b,it,+b.dataset.o));
+  }
+  function choose(btn,it,oi){
+    if(app.querySelector('.opt.ok,.opt.bad'))return;
+    const correct=oi===it.a-1;const idx=queue[0];const first=!missed.has(idx);
+    S.total++;
+    app.querySelectorAll('.opt').forEach(b=>{const o=+b.dataset.o;if(o===it.a-1)b.classList.add('ok');else if(b===btn)b.classList.add('bad');else b.classList.add('dim')});
+    const gp=$('#gp');gp.textContent=it.o[it.a-1];gp.classList.add(correct?'ok':'bad');
+    queue.shift();answered++;
+    if(correct){S.right++;S.xp+=first?10:4;if(first)firstOk++;if(isReview||!first)delete S.wrong[it.id];}
+    else{missed.add(idx);queue.push(idx);S.wrong[it.id]=1}
+    save();
+    showSheet(correct,correct?pick(PRAISE)+(first?' +10 XP':' +4 XP'):pick(OOPS),
+      (correct?'':'Правильно: <b>'+esc(it.o[it.a-1])+'</b>. ')+esc(it.e),
+      ()=>{if(queue.length)draw();else finish()});
+  }
+  function finish(){
+    hideSheet();
+    if(isReview){result('🩹','Ошибки отработаны!',`С первой попытки: ${firstOk} из ${totalQ}`,[['XP',S.xp]],'На главную',home);return}
+    completeStep(mi,si);
+    const pct=Math.round(firstOk/totalQ*100);
+    result(pct>=80?'🏅':pct>=50?'👍':'🧠',pct>=80?'Отлично!':pct>=50?'Неплохо!':'Есть над чем поработать',
+      pct>=80?'Правило усвоено, идём дальше.':'Ошибки уже повторили, а ещё они сохранились в «Работе над ошибками».',
+      [['С первой попытки',firstOk+'/'+totalQ],['XP',S.xp]],'Дальше →',nextStep,pct>=80);
+  }
+  draw();
+}
+
+function renderText(m,s,mi,si){
+  const sel={};let checked=false;
+  function draw(){
+    const html=esc(s.text).replace(/\[(\d+)\]/g,(_,n)=>{const i=+n-(s.start===30?30:1);const num=+n;
+      let cls='gn';let shown='';
+      if(checked){cls+=sel[i]===s.gaps[i].a-1?' ok':' bad';shown=' '+esc(s.gaps[i].o[s.gaps[i].a-1])}
+      else if(sel[i]!=null){cls+=' filled';shown=' '+esc(s.gaps[i].o[sel[i]])}
+      else shown=' ____';
+      return `<span class="${cls}" data-g="${i}">${num}${shown}</span>`});
+    const rows=s.gaps.map((gp,i)=>{const num=i+s.start;
+      return `<div class="grow" id="row${i}"><div class="h"><span class="gnum">${num}</span>${checked?(sel[i]===gp.a-1?'✅ верно':'❌ ошибка'):'Выбери вариант'}</div>
+      <div class="minis">${gp.o.map((o,oi)=>{let c='mini';
+        if(checked){if(oi===gp.a-1)c+=' ok';else if(sel[i]===oi)c+=' bad'}else if(sel[i]===oi)c+=' sel';
+        return `<button class="${c}" data-g="${i}" data-o="${oi}"><span class="n">${oi+1})</span>${esc(o)}</button>`}).join('')}</div>
+      ${checked?`<div class="expl">${sel[i]===gp.a-1?'':'Правильно: <b>'+(gp.a)+') '+esc(gp.o[gp.a-1])+'</b>. '}${esc(gp.e)}</div>`:''}</div>`}).join('');
+    const all=Object.keys(sel).length===s.gaps.length;
+    const score=checked?s.gaps.filter((gp,i)=>sel[i]===gp.a-1).length:0;
+    app.innerHTML=`<div class="wrap">${topbar(mi,si,m.steps.length)}
+    <article class="card"><div class="kicker">${kind(s)}<span class="mod">${m.emoji} ${esc(m.title)}</span></div>
+    <h2>${esc(s.title)}</h2>
+    ${checked?`<div class="pills" style="justify-content:flex-start;margin:6px 0 12px"><div class="pill"><b>${score}/${s.gaps.length}</b>баллов</div></div>`:`<p style="color:var(--mute);font-weight:700;margin-top:0">Прочитай текст целиком, затем заполни пропуски ${s.start}–${s.start+s.gaps.length-1}.</p>`}
+    <div class="etext">${html}</div>${rows}</article></div>
+    <div class="bottom"><div class="in">${checked?`<button class="btn wide green" id="nx">Дальше →</button>`:`<button class="btn wide" id="chk" ${all?'':'disabled'}>${all?'Проверить':'Заполнено '+Object.keys(sel).length+' из '+s.gaps.length}</button>`}</div></div>`;
+    bindClose();
+    app.querySelectorAll('.etext .gn').forEach(x=>x.onclick=()=>{const r=$('#row'+x.dataset.g);r&&r.scrollIntoView({behavior:'smooth',block:'center'})});
+    if(!checked){
+      app.querySelectorAll('.mini').forEach(b=>b.onclick=()=>{const y=window.scrollY;sel[+b.dataset.g]=+b.dataset.o;draw();window.scrollTo(0,y)});
+      $('#chk').onclick=()=>{if(!all)return;checked=true;
+        const sc=s.gaps.filter((gp,i)=>sel[i]===gp.a-1).length;S.right+=sc;S.total+=s.gaps.length;
+        if(!S.done[sk(mi,si)])S.xp+=sc*10;completeStep(mi,si);
+        const y=window.scrollY;draw();window.scrollTo(0,y);
+        if(sc===s.gaps.length)confetti();};
+    }else $('#nx').onclick=nextStep;
+  }
+  draw();
+}
+
+function showSheet(good,h,p,fn){
+  const sh=$('#sheet');sh.className='sheet show '+(good?'good':'badd');
+  $('#sh-h').textContent=h;$('#sh-p').innerHTML=p;
+  const b=$('#sh-b');b.className='btn wide '+(good?'green':'red');b.onclick=fn;
+}
+function result(emoji,h,p,pills,btn,fn,party){
+  app.innerHTML=`<div class="wrap"><div class="card result"><div class="big">${emoji}</div><h2>${h}</h2><p>${p}</p>
+  <div class="pills">${pills.map(([a,b])=>`<div class="pill"><b>${b}</b>${a}</div>`).join('')}</div>
+  <button class="btn wide" id="rb">${btn}</button><div style="height:12px"></div><button class="btn wide ghost" id="rh">На главную</button></div></div>`;
+  $('#rb').onclick=fn;$('#rh').onclick=home;if(party)confetti();scrollTop();
+}
+function moduleDone(mi){
+  const m=MODULES[mi];const last=mi===MODULES.length-1;
+  result(last?'🎓':m.emoji,last?'Курс пройден!':'Модуль «'+m.title+'» пройден!',
+    last?'Теперь ты знаешь все ловушки 30–36. Повтори ошибки и перерешай варианты перед экзаменом.':'Новый модуль ждёт. Учим → решаем дальше.',
+    [['XP',S.xp],['Модуль',(mi+1)+'/'+MODULES.length]],last?'Работа над ошибками':'Следующий модуль →',
+    last?review:()=>openStep(mi+1,0),true);
+}
+function review(){
+  const ids=Object.keys(S.wrong).filter(k=>QMAP[k]);
+  if(!ids.length){result('😎','Ошибок нет','Реши что-нибудь в модулях — если ошибёшься, задание появится здесь.',[['XP',S.xp]],'К модулям',home);return}
+  renderQuiz(shuffle(ids).slice(0,15).map(id=>({...QMAP[id],id})),'Работа над ошибками',0,0,true);scrollTop();
+}
+function confetti(){
+  const c=document.createElement('div');c.className='confetti';
+  const cols=['#7C4DFF','#FFD43B','#FF4FA3','#18B866','#2E8BFF','#FF8A3D'];
+  for(let i=0;i<70;i++){const p=document.createElement('i');p.style.left=Math.random()*100+'%';p.style.background=pick(cols);
+    p.style.animationDuration=(1.6+Math.random()*1.6)+'s';p.style.animationDelay=Math.random()*.4+'s';c.appendChild(p)}
+  document.body.appendChild(c);setTimeout(()=>c.remove(),3800);
+}
+home();
+</script>
+</body>
+</html>
